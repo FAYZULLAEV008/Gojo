@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gojo Satoru - Jujutsu Kaisen</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #0a0a1a;
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Video Background */
+        .video-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+        
+        .video-bg video {
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            filter: brightness(0.7) contrast(1.3);
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, 
+                rgba(100, 0, 255, 0.4) 0%, 
+                rgba(150, 50, 255, 0.3) 50%, 
+                rgba(200, 100, 255, 0.5) 100%);
+            animation: overlayShift 12s ease-in-out infinite;
+        }
+        
+        /* Floating Particles */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, 
+                rgba(150, 50, 255, 0.8) 0%, 
+                rgba(100, 0, 255, 0.6) 50%, 
+                transparent 70%);
+            filter: blur(8px);
+            animation: particleFloat 20s infinite linear;
+        }
+        
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+            background: rgba(20, 10, 40, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(150, 50, 255, 0.3);
+            opacity: 0;
+            transform: translateY(-100%);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        
+        header.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: #9632ff;
+            text-shadow: 0 0 10px #9632ff;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: #9632ff;
+            text-shadow: 0 0 8px #9632ff;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #9632ff, #6400ff);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            text-align: center;
+        }
+        
+        .hero-content {
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 20px;
+            background: rgba(20, 10, 40, 0.7);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 60px 50px;
+            border: 1px solid rgba(150, 50, 255, 0.4);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            animation: contentGlow 5s ease-in-out infinite;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1.5s ease, transform 1.5s ease;
+        }
+        
+        .hero-content.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+            background: linear-gradient(45deg, #9632ff, #6400ff, #c864ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            animation: titlePulse 4s infinite alternate;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        
+        .hero-title.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .hero-subtitle {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #d8b4ff;
+            text-shadow: 0 0 15px rgba(150, 50, 255, 0.6);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        
+        .hero-subtitle.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .special-grade {
+            font-size: 1.8rem;
+            color: #9632ff;
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px #9632ff;
+            position: relative;
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        
+        .special-grade.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .special-grade::before, .special-grade::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #9632ff, transparent);
+        }
+        
+        .special-grade::before {
+            left: -90px;
+        }
+        
+        .special-grade::after {
+            right: -90px;
+        }
+        
+        .gojo-quote {
+            font-size: 1.4rem;
+            font-style: italic;
+            margin: 40px 0;
+            color: #c864ff;
+            text-shadow: 0 0 8px rgba(150, 50, 255, 0.7);
+            position: relative;
+            padding: 0 30px;
+            line-height: 1.7;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        
+        .gojo-quote.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .gojo-quote::before, .gojo-quote::after {
+            content: '"';
+            font-size: 2.5rem;
+            color: #9632ff;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 18px 45px;
+            background: linear-gradient(45deg, #9632ff, #6400ff);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.4s ease;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 15px 30px rgba(150, 50, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        
+        .cta-button.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(150, 50, 255, 0.6);
+            background: linear-gradient(45deg, #6400ff, #9632ff);
+        }
+        
+        /* Stats Section */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin: 50px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+            background: rgba(40, 20, 60, 0.6);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(150, 50, 255, 0.3);
+            min-width: 160px;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        
+        .stat-item.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+            border-color: #9632ff;
+            box-shadow: 0 10px 25px rgba(150, 50, 255, 0.3);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #9632ff;
+            text-shadow: 0 0 15px #9632ff;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: #d8b4ff;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        /* Content Sections */
+        .content-section {
+            padding: 120px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #9632ff;
+            text-shadow: 0 0 15px rgba(150, 50, 255, 0.6);
+            opacity: 0;
+            transform: translateX(-50%) translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        
+        .section-title.fade-in {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #9632ff, #c864ff, #9632ff, transparent);
+            border-radius: 2px;
+        }
+        
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .about-text {
+            max-width: 900px;
+            text-align: center;
+            background: rgba(30, 15, 50, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid rgba(150, 50, 255, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        
+        .about-text.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .about-text h3 {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: #c864ff;
+            text-shadow: 0 0 10px rgba(150, 50, 255, 0.5);
+        }
+        
+        .about-text p {
+            margin-bottom: 25px;
+            color: #e8d4ff;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+        
+        .techniques-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .technique-card {
+            background: rgba(30, 15, 50, 0.8);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.5s ease;
+            border: 1px solid rgba(150, 50, 255, 0.3);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        
+        .technique-card.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .technique-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(150, 50, 255, 0.2), transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .technique-card:hover::before {
+            left: 100%;
+        }
+        
+        .technique-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(150, 50, 255, 0.4);
+            border-color: #9632ff;
+        }
+        
+        .technique-icon {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            color: #9632ff;
+            text-shadow: 0 0 20px rgba(150, 50, 255, 0.7);
+            filter: drop-shadow(0 0 10px rgba(150, 50, 255, 0.5));
+        }
+        
+        .technique-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(150, 50, 255, 0.5);
+        }
+        
+        .technique-card p {
+            color: #e8d4ff;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+        
+        /* Domain Expansion Section */
+        .domain-section {
+            text-align: center;
+            padding: 100px 0;
+            background: rgba(10, 5, 25, 0.7);
+            margin: 80px 0;
+            border-top: 1px solid rgba(150, 50, 255, 0.4);
+            border-bottom: 1px solid rgba(150, 50, 255, 0.4);
+            position: relative;
+        }
+        
+        .domain-title {
+            font-size: 2.8rem;
+            color: #9632ff;
+            margin-bottom: 40px;
+            text-shadow: 0 0 25px #9632ff;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        
+        .domain-title.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .domain-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(30, 15, 50, 0.9);
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid rgba(150, 50, 255, 0.5);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        
+        .domain-content.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .domain-name {
+            font-size: 2.5rem;
+            color: #c864ff;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px #c864ff;
+            font-weight: 700;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(20, 10, 40, 0.9);
+            padding: 80px 0 40px;
+            text-align: center;
+            border-top: 1px solid rgba(150, 50, 255, 0.4);
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        
+        footer.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            letter-spacing: 4px;
+            background: linear-gradient(45deg, #9632ff, #c864ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(150, 50, 255, 0.5);
+        }
+        
+        .social-icons {
+            display: flex;
+            margin-bottom: 40px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 55px;
+            height: 55px;
+            background: rgba(150, 50, 255, 0.2);
+            color: #fff;
+            border-radius: 50%;
+            margin: 0 15px;
+            transition: all 0.4s ease;
+            font-size: 1.4rem;
+        }
+        
+        .social-icons a:hover {
+            background: #9632ff;
+            transform: translateY(-8px) scale(1.15);
+            box-shadow: 0 12px 25px rgba(150, 50, 255, 0.6);
+        }
+        
+        .copyright {
+            color: #b894ff;
+            font-size: 1rem;
+            margin-top: 30px;
+        }
+        
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease;
+        }
+        
+        .loading-content {
+            text-align: center;
+        }
+        
+        .loading-text {
+            font-size: 2.5rem;
+            color: #9632ff;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px #9632ff;
+            letter-spacing: 3px;
+        }
+        
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(150, 50, 255, 0.3);
+            border-top: 5px solid #9632ff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        /* Animations */
+        @keyframes overlayShift {
+            0%, 100% {
+                background: linear-gradient(45deg, 
+                    rgba(100, 0, 255, 0.4) 0%, 
+                    rgba(150, 50, 255, 0.3) 50%, 
+                    rgba(200, 100, 255, 0.5) 100%);
+            }
+            50% {
+                background: linear-gradient(135deg, 
+                    rgba(200, 100, 255, 0.5) 0%, 
+                    rgba(100, 0, 255, 0.4) 50%, 
+                    rgba(150, 50, 255, 0.3) 100%);
+            }
+        }
+        
+        @keyframes particleFloat {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+                opacity: 0.6;
+            }
+            33% {
+                transform: translate(150px, 100px) rotate(120deg) scale(1.3);
+                opacity: 0.8;
+            }
+            66% {
+                transform: translate(-120px, 150px) rotate(240deg) scale(0.8);
+                opacity: 0.4;
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg) scale(1);
+                opacity: 0.6;
+            }
+        }
+        
+        @keyframes titlePulse {
+            0% {
+                text-shadow: 0 0 15px #9632ff;
+                filter: hue-rotate(0deg);
+            }
+            50% {
+                text-shadow: 0 0 25px #6400ff, 0 0 40px #9632ff;
+                filter: hue-rotate(-30deg);
+            }
+            100% {
+                text-shadow: 0 0 20px #c864ff, 0 0 35px #9632ff;
+                filter: hue-rotate(30deg);
+            }
+        }
+        
+        @keyframes contentGlow {
+            0%, 100% {
+                box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+                border-color: rgba(150, 50, 255, 0.4);
+            }
+            50% {
+                box-shadow: 0 25px 60px rgba(150, 50, 255, 0.3);
+                border-color: rgba(150, 50, 255, 0.7);
+            }
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Staggered animation delays */
+        .hero-title { transition-delay: 0.2s; }
+        .hero-subtitle { transition-delay: 0.4s; }
+        .special-grade { transition-delay: 0.6s; }
+        .stats .stat-item:nth-child(1) { transition-delay: 0.8s; }
+        .stats .stat-item:nth-child(2) { transition-delay: 1.0s; }
+        .stats .stat-item:nth-child(3) { transition-delay: 1.2s; }
+        .gojo-quote { transition-delay: 1.4s; }
+        .cta-button { transition-delay: 1.6s; }
+        
+        .section-title { transition-delay: 0.3s; }
+        .about-text { transition-delay: 0.6s; }
+        
+        .technique-card:nth-child(1) { transition-delay: 0.3s; }
+        .technique-card:nth-child(2) { transition-delay: 0.5s; }
+        .technique-card:nth-child(3) { transition-delay: 0.7s; }
+        .technique-card:nth-child(4) { transition-delay: 0.9s; }
+        
+        .domain-title { transition-delay: 0.3s; }
+        .domain-content { transition-delay: 0.6s; }
+        
+        footer { transition-delay: 0.5s; }
+        
+        /* Media Queries */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .hero-content {
+                padding: 40px 30px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .stats {
+                gap: 25px;
+            }
+            
+            .stat-item {
+                min-width: 140px;
+                padding: 20px;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.6rem;
+            }
+            
+            .special-grade::before, .special-grade::after {
+                width: 40px;
+            }
+            
+            .special-grade::before {
+                left: -50px;
+            }
+            
+            .special-grade::after {
+                right: -50px;
+            }
+            
+            .techniques-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-text">GOJO SATORU</div>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Video Background -->
+    <div class="video-bg">
+        <video autoplay muted loop playsinline>
+            <source src="https://motionbgs.com/media/421/gojo-satoru-with-purple-strokes.960x540.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+        <div class="floating-elements" id="particles-container"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">GOJO<span>SATORU</span></a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Gojo</a></li>
+                    <li><a href="#techniques">Techniques</a></li>
+                    <li><a href="#domain">Domain</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content" id="heroContent">
+                <h1 class="hero-title" id="heroTitle">GOJO SATORU</h1>
+                <p class="hero-subtitle" id="heroSubtitle">Jujutsu Kaisen - Special Grade</p>
+                
+                <div class="special-grade" id="specialGrade">The Strongest Jujutsu Sorcerer</div>
+                
+                <div class="stats">
+                    <div class="stat-item" id="stat1">
+                        <div class="stat-number">∞</div>
+                        <div class="stat-label">Infinite Power</div>
+                    </div>
+                    <div class="stat-item" id="stat2">
+                        <div class="stat-number">6</div>
+                        <div class="stat-label">Eyes Power</div>
+                    </div>
+                    <div class="stat-item" id="stat3">
+                        <div class="stat-number">1</div>
+                        <div class="stat-label">The Strongest</div>
+                    </div>
+                </div>
+                
+                <p class="gojo-quote" id="gojoQuote">"Am I the strongest because I'm Gojo Satoru? Or am I Gojo Satoru because I'm the strongest? It doesn't matter. I will always be the strongest."</p>
+                
+                <button class="cta-button" id="ctaButton">See The Power</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="content-section" id="about">
+        <div class="container">
+            <h2 class="section-title" id="aboutTitle">About Gojo Satoru</h2>
+            <div class="about-content">
+                <div class="about-text" id="aboutText">
+                    <h3>Tokyo Jujutsu High Teacher</h3>
+                    <p>Gojo Satoru is one of the main protagonists of the Jujutsu Kaisen series, a teacher at Tokyo Jujutsu High and a "Special Grade" jujutsu sorcerer. He is a descendant of the Gojo Family and possesses both the "Limitless" and "Six Eyes" abilities that make him exceptionally powerful.</p>
+                    <p>Gojo is confident in his abilities, sarcastic, and sometimes displays childish behavior. However, he is caring and loyal to his students.</p>
+                    <p>His goal is to reform the jujutsu world from its outdated traditions and raise a new generation of powerful sorcerers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Techniques Section -->
+    <section class="content-section" id="techniques">
+        <div class="container">
+            <h2 class="section-title" id="techniquesTitle">Gojo's Techniques</h2>
+            <div class="techniques-grid">
+                <div class="technique-card" id="technique1">
+                    <div class="technique-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <h3>Infinity</h3>
+                    <p>Gojo's primary ability - manipulation of infinity. This allows him to block any attack by "slowing" it through infinite distance.</p>
+                </div>
+                <div class="technique-card" id="technique2">
+                    <div class="technique-icon">
+                        <i class="fas fa-drafting-compass"></i>
+                    </div>
+                    <h3>Blue</h3>
+                    <p>A powerful attractive force created by pulling surrounding objects toward himself. This is called Cursed Technique Reversal: Blue.</p>
+                </div>
+                <div class="technique-card" id="technique3">
+                    <div class="technique-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Red</h3>
+                    <p>A powerful repulsive force created by pushing surrounding objects away. This is called Cursed Technique Lapse: Red.</p>
+                </div>
+                <div class="technique-card" id="technique4">
+                    <div class="technique-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h3>Hollow Purple</h3>
+                    <p>A combination of Blue and Red - a devastating power that completely erases anything in its path. This is called Hollow Purple.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Domain Expansion Section -->
+    <section class="domain-section" id="domain">
+        <div class="container">
+            <h2 class="domain-title" id="domainTitle">Domain Expansion</h2>
+            <div class="domain-content" id="domainContent">
+                <div class="domain-name">Unlimited Void</div>
+                <p>Gojo's Domain Expansion - "Unlimited Void" transforms the entire world into an infinite white void. Within this Domain, any opponent is subjected to an infinite stream of information that completely fills their brain, rendering them immobile.</p>
+                <p>The most dangerous aspect of this Domain is that it operates without any resistance, and even other Domain Expansions cannot stand against it.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="mainFooter">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">GOJO SATORU</div>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-reddit"></i></a>
+                </div>
+                <p class="copyright">© 2023 Gojo Satoru Project. All rights reserved. Jujutsu Kaisen belongs to Gege Akutami.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Create floating particles
+        document.addEventListener('DOMContentLoaded', function() {
+            const particlesContainer = document.getElementById('particles-container');
+            const particleCount = 35;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 80 + 30;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDuration = `${Math.random() * 25 + 15}s`;
+                particle.style.animationDelay = `${Math.random() * 8}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+            
+            // Hide loading screen and fade in content after 2 seconds
+            setTimeout(() => {
+                const loadingScreen = document.getElementById('loadingScreen');
+                loadingScreen.style.opacity = '0';
+                
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                    
+                    // Add fade-in class to all elements
+                    const elementsToFadeIn = [
+                        'mainHeader', 'heroContent', 'heroTitle', 'heroSubtitle', 
+                        'specialGrade', 'stat1', 'stat2', 'stat3', 'gojoQuote', 
+                        'ctaButton', 'aboutTitle', 'aboutText', 'techniquesTitle',
+                        'technique1', 'technique2', 'technique3', 'technique4',
+                        'domainTitle', 'domainContent', 'mainFooter'
+                    ];
+                    
+                    elementsToFadeIn.forEach(id => {
+                        const element = document.getElementById(id);
+                        if (element) {
+                            element.classList.add('fade-in');
+                        }
+                    });
+                }, 1000);
+            }, 2000);
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('mainHeader');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Interactive elements
+        document.querySelectorAll('.technique-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-20px) scale(1.08)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Video background fallback
+        document.addEventListener('DOMContentLoaded', function() {
+            const video = document.querySelector('video');
+            video.addEventListener('error', function() {
+                // If video fails to load, set a fallback background
+                document.querySelector('.video-bg').style.background = 'linear-gradient(135deg, #140a28 0%, #281450 50%, #3c1e78 100%)';
+            });
+        });
+    </script>
+</body>
+</html>
